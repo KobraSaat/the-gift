@@ -11,7 +11,7 @@ export const qr = name => local('assets/qr/' + name + '.png');
 export const media = {
   memento: { path: 'memento/memento.mp4', available: true },
   judicium: { path: 'judicium/judicium.mp4', available: true },
-  success: { path: 'assets/audio/success.mp3', available: false },
-  error: { path: 'assets/audio/error.mp3', available: false },
-  unlock: { path: 'assets/audio/unlock.mp3', available: false }
+  success: { path: 'assets/audio/success.mp3', available: true },
+  error: { path: 'assets/audio/error.mp3', available: true },
+  unlock: { path: 'assets/audio/unlock.mp3', available: true }
 };

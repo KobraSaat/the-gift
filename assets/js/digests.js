@@ -1,0 +1,8 @@
+export const digests = {
+  "pittore": "0d0bb439d9c70d8dd99b9352394f8a2eab4dc14d984e02ea527c7a4eb53e3dd4",
+  "giardiniera": "e2354d6329b408732ddbbb7a40d47ba0458ab91e9c20a7df563d705520da4959",
+  "notturna": "f3f22e0090fd826da0dffa84c02ee1a0ba6cf29ef5636c263dc4a6f7a117e37e",
+  "vulcanologa": "5a9b41c30c1c9fb886a37b6f552c5c1e02586b65c16df86b60a730f5c63cfff7",
+  "comico": "e81bfff386fd3344851d5090a8453926be01385266ad522e0a9edba38a0c3cdf",
+  "gate": "03ac9a9e76c3c0b07054f99be82b15483f2bb2b0389a1a1e1d1a443b99317184"
+};

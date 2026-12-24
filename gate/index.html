@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <title>THE GATE</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="../assets/css/style.css">
+  <script type="module" src="../assets/js/gate.js"></script>
+</head>
+<body class="gate" data-page="gate">
+  <main>
+    <h1>THE GATE</h1>
+    <div class="vault">
+      <div class="leaf left"></div>
+      <div class="leaf right"></div>
+      <section hidden>
+        <h2 tabindex="-1">ACCESSO CONCESSO</h2>
+        <a aria-label="Apri Judicium"><img alt="QR Judicium"></a>
+      </section>
+    </div>
+    <div class="lock">
+      <h2>ACCESSO NEGATO</h2>
+      <p>Cinque chiavi. Una sola serratura.</p>
+      <form autocomplete="off">
+        <input aria-label="Passphrase" placeholder="Passphrase" spellcheck="false" enterkeyhint="go">
+        <button>SBLOCCA</button>
+      </form>
+      <div role="status"></div>
+    </div>
+    <p class="invitation" hidden>Qualcuno ha ancora qualcosa da dirvi.</p>
+  </main>
+</body>
+</html>

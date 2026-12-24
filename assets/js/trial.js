@@ -19,14 +19,23 @@ function line(tag, text) {
 
 document.querySelector('.riddle').append(...puzzle.paragraphs.map(p => line('p', p)));
 
-const successSound = media.success.available ? new Audio(local(media.success.path)) : null;
-const errorSound = media.error.available ? new Audio(local(media.error.path)) : null;
+function createSound(asset) {
+  try {
+    if (!asset.available || typeof Audio !== 'function') return null;
+    return new Audio(local(asset.path));
+  } catch {
+    return null;
+  }
+}
+
+const successSound = createSound(media.success);
+const errorSound = createSound(media.error);
 let previousSound;
 
 async function playFeedback(sound) {
   try {
     if (previousSound) {
-      previousSound.pause();
+      await previousSound.pause();
       previousSound.currentTime = 0;
     }
     previousSound = sound;

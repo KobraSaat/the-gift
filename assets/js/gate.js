@@ -7,7 +7,24 @@ const link = reward.querySelector('a');
 gate.style.setProperty('--closed', 'url("' + image('gate-closed') + '")');
 gate.style.setProperty('--open', 'url("' + image('gate-open') + '")');
 
-const sound = media.unlock.available ? new Audio(local(media.unlock.path)) : null;
+function createUnlockSound() {
+  try {
+    if (!media.unlock.available || typeof Audio !== 'function') return null;
+    return new Audio(local(media.unlock.path));
+  } catch {
+    return null;
+  }
+}
+
+async function tryAudio(action) {
+  try {
+    await action();
+  } catch {
+    // L'apertura prosegue indipendentemente dallo stato del lettore.
+  }
+}
+
+const sound = createUnlockSound();
 const delay = ms => new Promise(resolve => setTimeout(resolve, ms));
 
 async function openGate() {
@@ -16,7 +33,7 @@ async function openGate() {
   gate.querySelector('.lock').hidden = true;
   gate.querySelector('.invitation').hidden = false;
   gate.classList.add('opening');
-  if (sound && !reduced) sound.play()?.catch(() => {});
+  if (sound && !reduced) tryAudio(() => sound.play());
   link.href = local('judicium/');
   link.querySelector('img').src = qr('judicium');
   // Compensa il cambio di altezza del pannello prima di separare i battenti.
@@ -27,7 +44,7 @@ async function openGate() {
   }
   await delay(reduced ? 0 : 4200);
   // Un caricamento lento non deve prolungare il suono oltre l'apertura.
-  if (sound && !reduced) sound.pause();
+  if (sound && !reduced) tryAudio(() => sound.pause());
   reward.hidden = false;
   reward.querySelector('h2').focus({ preventScroll: true });
   await delay(reduced ? 0 : 850);

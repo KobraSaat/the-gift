@@ -5,7 +5,10 @@ import { checkAnswer } from './check.js';
 const page = document.body.dataset.page;
 const puzzle = puzzles[page];
 document.body.style.setProperty('--scene', 'url("' + image(page) + '")');
-document.querySelector('.numeral').textContent = puzzle.number;
+const decoration = document.querySelector('.numeral');
+decoration.textContent = '';
+decoration.style.minHeight = '1.25em';
+decoration.setAttribute('aria-hidden', 'true');
 document.querySelector('h1').textContent = puzzle.title;
 
 function line(tag, text) {
@@ -16,11 +19,12 @@ function line(tag, text) {
 
 document.querySelector('.riddle').append(...puzzle.paragraphs.map(p => line('p', p)));
 
-checkAnswer((status, answer) => {
-  document.querySelector('form').hidden = true;
+checkAnswer(status => {
+  const form = document.querySelector('form');
+  form.reset();
+  form.hidden = true;
   status.classList.add('solved');
   status.append(line('h2', 'PROVA SUPERATA'),
-    line('strong', puzzle.number + ' — ' + answer),
     line('p', 'Custodisci la tua chiave.'));
   status.focus();
 }, status => {

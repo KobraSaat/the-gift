@@ -1,4 +1,4 @@
-import { image } from './config.js';
+import { image, local, media } from './config.js';
 import { puzzles } from './puzzles.js';
 import { checkAnswer } from './check.js';
 
@@ -19,7 +19,25 @@ function line(tag, text) {
 
 document.querySelector('.riddle').append(...puzzle.paragraphs.map(p => line('p', p)));
 
+const successSound = media.success.available ? new Audio(local(media.success.path)) : null;
+const errorSound = media.error.available ? new Audio(local(media.error.path)) : null;
+let previousSound;
+
+async function playFeedback(sound) {
+  try {
+    if (previousSound) {
+      previousSound.pause();
+      previousSound.currentTime = 0;
+    }
+    previousSound = sound;
+    if (sound) await sound.play();
+  } catch {
+    // Il feedback visivo resta disponibile anche se il browser blocca l'audio.
+  }
+}
+
 checkAnswer(status => {
+  playFeedback(successSound);
   const form = document.querySelector('form');
   form.reset();
   form.hidden = true;
@@ -28,5 +46,6 @@ checkAnswer(status => {
     line('p', 'Custodisci la tua chiave.'));
   status.focus();
 }, status => {
+  playFeedback(errorSound);
   status.append(line('h2', 'RISPOSTA ERRATA'), line('p', 'Non è ciò che stai cercando.'));
 });

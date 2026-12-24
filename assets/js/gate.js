@@ -16,7 +16,7 @@ async function openGate() {
   gate.querySelector('.lock').hidden = true;
   gate.querySelector('.invitation').hidden = false;
   gate.classList.add('opening');
-  if (sound) sound.play().catch(() => {});
+  if (sound && !reduced) sound.play()?.catch(() => {});
   link.href = local('judicium/');
   link.querySelector('img').src = qr('judicium');
   // Compensa il cambio di altezza del pannello prima di separare i battenti.
@@ -26,6 +26,8 @@ async function openGate() {
       { duration: 1800, easing: 'ease-in-out' });
   }
   await delay(reduced ? 0 : 4200);
+  // Un caricamento lento non deve prolungare il suono oltre l'apertura.
+  if (sound && !reduced) sound.pause();
   reward.hidden = false;
   reward.querySelector('h2').focus({ preventScroll: true });
   await delay(reduced ? 0 : 850);

@@ -35,7 +35,7 @@ export const puzzles = {
   },
   "vulcanologa": {
     "number": "IV",
-    "title": "LA VULCANOLOGA",
+    "title": "L’AVVENTURIERA",
     "paragraphs": [
       "Hai imparato ad amare ciò da cui molti preferirebbero fuggire.",
       "Nelle terre del Messico, uno di loro ha conquistato la tua ammirazione. Un altro ha dimostrato che persino la distruzione può servire a preparare una cena.",
